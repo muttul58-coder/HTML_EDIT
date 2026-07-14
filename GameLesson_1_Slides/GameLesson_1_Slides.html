@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여름방학 진로 캠프-2D 미니 게임 제작 | 1강</title>
+<style>
+  /* ===== Reset & Base ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 10px; }
+  body {
+    font-family: 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif;
+    background: #1a1a2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  /* ===== Slide Container ===== */
+  .slides-wrapper {
+    max-width: 1200px;
+    width: 100%;
+    position: relative;
+  }
+
+  section.slide {
+    width: 100%;
+    height: 210mm;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    margin: 20px auto;
+    padding: 40px 50px;
+    display: none;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-inside: avoid;
+    border-top: 6px solid #1565C0;
+  }
+  section.slide.slide-quiz    { border-top-color: #283593; }
+  section.slide.slide-summary { border-top-color: #00695c; }
+  section.slide.active { display: flex; }
+
+  /* ===== Slide Header Bar ===== */
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 3px solid #e0e0e0;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+  }
+  .slide-header .course-title {
+    font-size: 1.6rem;
+    color: #333;
+    font-weight: 700;
+  }
+  .slide-header .slide-num {
+    font-size: 1.4rem;
+    color: #444;
+    background: #e0e0e0;
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  /* ===== Slide Content ===== */
+  .slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 0;
+  }
+
+  h2 {
+    font-size: 4.2rem;
+    color: #1565C0;
+    margin-bottom: 18px;
+    line-height: 1.2;
+    font-weight: 800;
+  }
+  h2 .accent { color: #FF6F00; }
+  h2 .sub { font-size: 2.4rem; color: #333; font-weight: 400; display: block; margin-top: 4px; }
+
+  h3 {
+    font-size: 2.8rem;
+    color: #1976D2;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+
+  p, li {
+    font-size: 2.2rem;
+    line-height: 1.6;
+    color: #333;
+  }
+  p { margin-bottom: 12px; }
+
+  ul, ol { padding-left: 28px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; }
+
+  strong { color: #1565C0; font-weight: 700; }
+  code {
+    background: #e3f2fd;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    color: #0d47a1;
+    font-family: 'Consolas', 'Courier New', monospace;
+  }
+
+  /* ===== Tables ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 2.0rem;
+  }
+  th, td {
+    border: 2px solid #bbdefb;
+    padding: 10px 14px;
+    text-align: left;
+  }
+  th {
+    background: #1565C0;
+    color: #fff;
+    font-weight: 700;
+  }
+  td { background: #f5f5f5; }
+  tr:nth-child(even) td { background: #e3f2fd; }
+
+  /* ===== Blockquote (Tips) ===== */
+  blockquote {
+    background: #fff3e0;
+    border-left: 6px solid #FF9800;
+    padding: 14px 20px;
+    margin: 14px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 2.0rem;
+    color: #e65100;
+  }
+  blockquote strong { color: #e65100; }
+
+  /* ===== Pre/Code blocks (hierarchy) ===== */
+  pre {
+    background: #263238;
+    color: #eceff1;
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 1.8rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    margin: 10px 0;
+    font-family: 'Consolas', 'Courier New', monospace;
+  }
+
+  /* ===== Unity Panel Mockup ===== */
+  .unity-panel {
+    background: #f5f5f5;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 1.8rem;
+    box-shadow: inset 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .unity-panel .header {
+    background: #1565C0;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: 700;
+    margin: -16px -20px 12px -20px;
+    font-size: 1.6rem;
+  }
+  .unity-panel .field {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid #ddd;
+  }
+  .unity-panel .field:last-child { border-bottom: none; }
+  .unity-panel .field .label { color: #333; font-weight: 600; }
+  .unity-panel .field .value { color: #0d47a1; }
+
+  /* ===== Quiz ===== */
+  .quiz-item {
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    border: 2px solid #e0e0e0;
+  }
+  .quiz-item .question {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #333;
+  }
+  .quiz-item .options {
+    font-size: 2.0rem;
+    line-height: 1.8;
+    color: #222;
+  }
+  .quiz-item .answer {
+    display: inline-block;
+    background: #4CAF50;
+    color: #fff;
+    padding: 2px 14px;
+    border-radius: 4px;
+    font-weight: 700;
+    margin-left: 8px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    cursor: default;
+    font-size: 1.8rem;
+  }
+  .quiz-item:hover .answer { opacity: 1; }
+  .quiz-item .answer.show { opacity: 1; }
+
+  /* ===== Activity Badge ===== */
+  .activity-badge {
+    display: inline-block;
+    background: #FF6F00;
+    color: #fff;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  /* ===== Summary Card ===== */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .summary-card {
+    background: #e3f2fd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    border-left: 4px solid #1565C0;
+  }
+  .summary-card .term {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1565C0;
+  }
+  .summary-card .def {
+    font-size: 1.8rem;
+    color: #333;
+  }
+
+  /* ===== Slide-specific styles (white bg, dark text) ===== */
+  .slide-intro .slide-content { text-align:center; }
+  .slide-intro h2 .sub { color: #555; }
+  .slide-intro blockquote { background: #e3f2fd; border-left-color: #1565C0; color: #0d47a1; }
+  .slide-intro blockquote strong { color: #0d47a1; }
+  .slide-intro .slide-header { border-bottom-color: #1565C0; }
+
+  .slide-quiz h2 { color: #1a237e; }
+  .slide-quiz .quiz-item { background: #e8eaf6; border-color: #7986cb; }
+  .slide-quiz .quiz-item .question { color: #1a237e; }
+  .slide-quiz p.quiz-hint { color: #555; margin-bottom:14px; }
+  .slide-quiz .slide-header { border-bottom-color: #283593; }
+
+  .slide-summary h2 { color: #004d40; }
+  .slide-summary .summary-card { background: #e0f2f1; border-left-color: #00695c; }
+  .slide-summary .summary-card .term { color: #004d40; }
+  .slide-summary .summary-card .def { color: #333; }
+  .slide-summary strong { color: #00695c; }
+  .slide-summary .slide-header { border-bottom-color: #00695c; }
+  .slide-summary table th { background: #004d40; }
+  .slide-summary table td { border-color: #b2dfdb; }
+  .slide-summary table tr:nth-child(even) td { background: #f5f5f5; }
+  .slide-summary .next-preview { color: #333; margin-top:12px; text-align:center; font-size:2.4rem; }
+  .slide-summary .next-preview strong { color: #00695c; }
+
+  /* ===== Navigation ===== */
+  .nav-bar {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    padding: 10px 24px;
+    border-radius: 40px;
+    z-index: 999;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .nav-bar button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2.4rem;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    font-weight: 700;
+  }
+  .nav-bar button:hover { background: rgba(255,255,255,0.15); }
+  .nav-bar .page-indicator {
+    color: #fff;
+    font-size: 1.6rem;
+    min-width: 80px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .nav-bar .page-indicator span { color: #4fc3f7; }
+
+  /* ===== Print ===== */
+  @media print {
+    body { background: #fff; }
+    section.slide {
+      display: flex !important;
+      box-shadow: none;
+      margin: 0;
+      border-radius: 0;
+      height: 210mm;
+      width: 297mm;
+      padding: 30px 40px;
+      page-break-after: always;
+      break-inside: avoid;
+    }
+    .nav-bar { display: none !important; }
+    .quiz-item .answer { opacity: 1 !important; }
+    @page { size: A4 landscape; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="slides-wrapper">
+
+  <!-- ===== SLIDE 1: 도입 ===== -->
+  <section class="slide slide-intro active" data-slide="0">
+    <div class="slide-header">
+      <span class="course-title">여름방학 진로 캠프 — 2D 미니 게임 제작</span>
+      <span class="slide-num">1 / 9</span>
+    </div>
+    <div class="slide-content" style="justify-content:center;">
+      <div style="font-size:6rem; margin-bottom:20px; text-align:center;">🎮</div>
+      <h2 style="font-size:5.0rem;">
+        도입: 우리가 만들 게임
+        <span class="sub" style="font-size:2.8rem;">1강 — Unity 처음 만나기 + 시작화면 꾸미기</span>
+      </h2>
+      <div style="margin: 30px auto; text-align:left; max-width:700px;">
+        <p><strong>목표:</strong> Unity 인터페이스를 이해하고, 시작화면을 나만의 스타일로 꾸밀 수 있다.</p>
+        <p><strong>시간:</strong> 60분</p>
+        <p><strong>핵심 개념:</strong> 프리팹(Prefab), Hierarchy, Inspector, Scene/Game 뷰, Transform</p>
+      </div>
+      <blockquote>
+        <strong>🎯 액티비티:</strong> 선생님이 미리 만든 게임을 직접 플레이해보세요!<br>
+        시작화면 → 스테이지1 → 스테이지산 → 스테이지암석 → 스테이지용암 → 클리어화면
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 2: Unity 5대 창 [1/2] ===== -->
+  <section class="slide" data-slide="1">
+    <div class="slide-header">
+      <span class="course-title">여름방학 진로 캠프 — 2D 미니 게임 제작</span>
+      <span class="slide-num">2 / 9</span>
+    </div>
+    <div class="slide-content">
+      <h2>Unity 5대 창 <span style="font-size:2.0rem;color:#555;font-weight:400;">[1/2]</span></h2>
+      <p>Unity는 크게 <strong>5개 창</strong>으로 이루어져 있습니다. 게임을 만드는 작업대라고 생각하세요.</p>
+      <table>
+        <tr><th>#</th><th>창 이름</th><th>비유</th><th>하는 일</th></tr>
+        <tr><td>①</td><td><strong>Scene 뷰</strong></td><td>무대 뒤편</td><td>게임 월드를 편집하는 3D 공간</td></tr>
+        <tr><td>②</td><td><strong>Game 뷰</strong></td><td>관객석</td><td>실제 플레이 화면</td></tr>
+        <tr><td>③</td><td><strong>Hierarchy</strong></td><td>출연자 명단</td><td>현재 씬의 모든 물체 목록</td></tr>
+        <tr><td>④</td><td><strong>Project</strong></td><td>소품 창고</td><td>모든 재료(프리팹, 이미지) 보관함</td></tr>
+        <tr><td>⑤</td><td><strong>Inspector</strong></td><td>프로필 카드</td><td>선택한 물체의 상세 정보와 설정</td></tr>
+      </table>
+      <h3 style="font-size:2.4rem; margin-top:10px;">Scene 뷰 기본 조작</h3>
+      <ul>
+        <li>마우스 <strong>휠</strong> 돌리기 → 확대 / 축소</li>
+        <li>마우스 <strong>우클릭 + 드래그</strong> → 시점 회전</li>
+        <li>마우스 <strong>가운데 버튼 + 드래그</strong> → 화면 이동</li>
+      </ul>
+      <blockquote>💡 마치 미니어처 사진 찍듯이 카메라를 자유롭게 움직인다고 생각하세요.</blockquote>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 3: Unity 5대 창 [2/2] ===== -->
+  <section class="slide" data-slide="2">
+    <div class="slide-header">
+      <span class="course-title">여름방학 진로 캠프 — 2D 미니 게임 제작</span>
+      <span class="slide-num">3 / 9</span>
+    </div>
+    <div class="slide-content">
+      <h2>Unity 5대 창 <span style="font-size:2.0rem;color:#555;font-weight:400;">[2/2]</span></h2>
+      <div class="activity-badge">✋ 실습: 창 찾아보기</div>
+      <ol>
+        <li>Unity 상단 메뉴: <code>Window &gt; Layouts &gt; Default</code> 선택 (화면 초기화)</li>
+        <li>지금 보고 있는 5개 창의 이름을 각각 말해보세요.</li>
+        <li>Scene 뷰에서 마우스 조작을 자유롭게 연습해보세요.</li>
+      </ol>
+      <blockquote>
+        <strong>강사 Tip:</strong> "Scene 뷰에서 마우스 휠을 앞으로 굴리면 확대됩니다. 지금 다 함께 해볼까요?" 하고 전원 동시 진행하세요.
+      </blockquote>
+      <div style="display:flex; gap:16px; margin-top:10px;">
+        <div style="flex:1; background:#f5f5f5; border-radius:8px; padding:12px; text-align:center; border:2px solid #e0e0e0;">
+          <div style="font-size:3rem;">🖱️</div>
+          <div style="font-size:1.8rem; font-weight:700;">휠 굴리기</div>
+          <div style="font-size:1.6rem; color:#666;">확대 / 축소</div>
+        </div>
+        <div style="flex:1; background:#f5f5f5; border-radius:8px; padding:12px; text-align:center; border:2px solid #e0e0e0;">
+          <div style="font-size:3rem;">🔄</div>
+          <div style="font-size:1.8rem; font-weight:700;">우클릭 드래그</div>
+          <div style="font-size:1.6rem; color:#666;">시점 회전</div>
+        </div>
+        <div style="flex:1; background:#f5f5f5; border-radius:8px; padding:12px; text-align:center; border:2px solid #e0e0e0;">
+          <div style="font-size:3rem;">✋</div>
+          <div style="font-size:1.8rem; font-weight:700;">휠 클릭 드래그</div>
+          <div style="font-size:1.6rem; color:#666;">화면 이동</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 4: 시작화면 열기 [1/3] ===== -->
+  <section class="slide" data-slide="3">
+    <div class="slide-header">
+      <span class="course-title">여름방학 진로 캠프 — 2D 미니 게임 제작</span>
+      <span class="slide-num">4 / 9</span>
+    </div>
+    <div class="slide-content">
+      <h2>시작화면 열기 <span style="font-size:2.0rem;color:#555;font-weight:400;">[1/4]</span></h2>
+      <div class="activity-badge">✋ 실습: 시작화면 열기 (2분)</div>
+      <ol>
+        <li><code>Project</code> 창에서 <code>Assets &gt; 진로캠프 &gt; 스테이지</code> 폴더로 이동</li>
+        <li><code>시작화면</code> 이라는 이름의 파일을 <strong>더블클릭</strong></li>
+        <li>Hierarchy에 어떤 물체들이 보이나요?</li>
+      </ol>
+      <h3 style="font-size:2.2rem;">Hierarchy 구조</h3>
+      <pre>
+UICamera
+  ├ Canvas
+  │   ├ 배경
+  │   ├ 타이틀뒷배경
+  │   │   └ 타이틀텍스트
+  │   ├ 시작버튼
+  │   │   ├ 버튼배경
+  │   │   └ 버튼텍스트
+  │   ├ Panel
+  │   └ Fader
+  └ EventSystem</pre>
+      <blockquote>📖 용어: <strong>씬(Scene)</strong> = 하나의 게임 화면. 우리 게임은 총 7개의 씬으로 이루어져 있습니다.</blockquote>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 5: 타이틀 텍스트 바꾸기 [2/3] ===== -->
+  <section class="slide" data-slide="4">
+    <div class="slide-header">
+      <span class="course-title">여름방학 진로 캠프 — 2D 미니 게임 제작</span>
+      <span class="slide-num">5 / 9</span>
+    </div>
+    <div class="slide-content">
+      <h2>타이틀 텍스트 바꾸기 <span style="font-size:2.0rem;color:#555;font-weight:400;">[2/4]</span></h2>
+      <div class="activity-badge">✋ 실습: 제목 바꾸기 (5분)</div>
+      <ol>
+        <li><code>Hierarchy</code>에서 <code>타이틀뒷배경</code> 옆 <code>▶</code> 클릭 (펼치기)</li>
+        <li>그 안에 <code>타이틀텍스트</code>가 보임 = <strong>자식 오브젝트</strong></li>
+        <li><code>타이틀텍스트</code> 클릭</li>
+        <li>오른쪽 <code>Inspector</code> 창 확인</li>
+        <li><code>Text</code>라고 쓰여 있는 칸 찾기</li>
+        <li>현재 "여름 방학 진로 캠프" → 여러분이 원하는 제목으로 변경</li>
+        <li>엔터를 누르면 Scene 뷰에 즉시 반영됨!</li>
+      </ol>
+
+      <div class="unity-panel" style="margin-top:10px;">
+        <div class="header">🎛 Inspector — 타이틀텍스트 (Text)</div>
+        <div class="field">
+          <span class="label">Text</span>
+          <span class="value" style="background:#e8eaf6; padding:0 8px; border-radius:4px;">[여기에 새 제목 입력]</span>
+        </div>
+        <div class="field">
+          <span class="label">Font Size</span>
+          <span class="value">84 → <strong style="color:#FF6F00;">100</strong></span>
+        </div>
+        <div class="field">
+          <span class="label">Color</span>
+          <span class="value">■ 클릭해서 원하는 색으로 변경</span>
+        </div>
+      </div>
+
+      <blockquote>💡 "다른 사람이 봐도 멋진 제목으로 바꿔보세요!"</blockquote>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 6: 시작버튼 꾸미기 [3/3] ===== -->
+  <section class="slide" data-slide="5">
+    <div class="slide-header">
+      <span class="course-title">여름방학 진로 캠프 — 2D 미니 게임 제작</span>
+      <span class="slide-num">6 / 9</span>
+    </div>
+    <div class="slide-content">
+      <h2>시작버튼 꾸미기 <span style="font-size:2.0rem;color:#555;font-weight:400;">[3/4]</span></h2>
+      <div class="activity-badge">✋ 실습: 버튼 문구 바꾸기 (5분)</div>
+      <ol>
+        <li><code>Hierarchy</code>에서 <code>시작버튼</code> 옆 <code>▶</code> 클릭 (펼치기)</li>
+        <li>그 안에 <code>버튼배경</code>과 <code>버튼텍스트</code>가 보임 = <strong>자식 오브젝트</strong></li>
+        <li><code>버튼텍스트</code> 클릭</li>
+        <li><code>Inspector</code>에서 <code>Text</code> 필드 찾기</li>
+        <li>"시작버튼" → "게임 시작!" 또는 원하는 문구로 변경</li>
+      </ol>
+
+      <h3 style="font-size:2.2rem; margin-top:6px;">🎨 자유 꾸미기 (10분)</h3>
+      <ul>
+        <li>타이틀 위치를 살짝 위로 올리기: Hierarchy에서 <code>타이틀텍스트</code> 선택 → <strong>W 키</strong> → 노란 화살표 드래그</li>
+        <li>버튼 색상 바꾸기: <code>시작버튼 &gt; 버튼배경</code> 선택 → Image 컴포넌트의 <code>Color</code></li>
+        <li>폰트 크기 키우기: <code>버튼텍스트</code>의 <code>Font Size</code></li>
+        <li>추가 아이디어가 있다면 자유롭게!</li>
+      </ul>
+
+      <blockquote>
+        🍰 <strong>비유:</strong> 프리팹(Prefab)은 <strong>붕어빵 틀</strong>과 같습니다. 틀만 있으면 똑같은 붕어빵을 여러 개 만들 수 있죠.
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 7: 배경화면 꾸미기 [4/4] ===== -->
+  <section class="slide" data-slide="6">
+    <div class="slide-header">
+      <span class="course-title">여름방학 진로 캠프 — 2D 미니 게임 제작</span>
+      <span class="slide-num">7 / 9</span>
+    </div>
+    <div class="slide-content">
+      <h2 style="font-size:3.6rem;">배경화면 꾸미기 <span style="font-size:1.8rem;color:#555;font-weight:400;">[4/4]</span></h2>
+      <div class="activity-badge" style="font-size:1.6rem; margin-bottom:8px;">🖼️ 실습: 배경 이미지 바꾸기 (15분)</div>
+
+      <h3 style="font-size:2.0rem; margin-bottom:6px;">1. 이미지 구하기</h3>
+      <div style="display:flex; gap:12px; margin-bottom:8px;">
+        <div style="flex:1; background:#e3f2fd; border-radius:6px; padding:8px 12px; border:2px solid #90caf9;">
+          <div style="font-size:1.8rem; font-weight:700;">🔍 구글 이미지 검색</div>
+          <p style="font-size:1.6rem; margin:0;">"2D 게임 배경", "pixel art background" 검색 → 우클릭 저장</p>
+        </div>
+        <div style="flex:1; background:#f3e5f5; border-radius:6px; padding:8px 12px; border:2px solid #ce93d8;">
+          <div style="font-size:1.8rem; font-weight:700;">🤖 Copilot 이미지 생성</div>
+          <p style="font-size:1.6rem; margin:0;">"2D 게임 타이틀 배경, 픽셀 아트 스타일" 프롬프트 → 다운로드</p>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:16px;">
+        <div style="flex:1;">
+          <h3 style="font-size:2.0rem; margin-bottom:4px;">2. Unity에 가져오기</h3>
+          <ol style="font-size:1.7rem; padding-left:22px; margin:0;">
+            <li>탐색기에서 이미지를 <code>Project</code> 창<br><code>진로캠프 &gt; 꾸미기 &gt; 배경</code> 폴더에 드래그 & 드롭</li>
+          </ol>
+        </div>
+        <div style="flex:1;">
+          <h3 style="font-size:2.0rem; margin-bottom:4px;">3. 배경 오브젝트에 적용</h3>
+          <ol style="font-size:1.7rem; padding-left:22px; margin:0;">
+            <li><code>Hierarchy &gt; Canvas &gt; 배경</code> 선택</li>
+            <li>Inspector → <code>Image &gt; Source Image</code> ○ 클릭 → 내 이미지 선택</li>
+          </ol>
+        </div>
+      </div>
+
+      <blockquote style="font-size:1.7rem; padding:8px 14px; margin:8px 0 0 0;">💡 <code>AspectRatioFitter</code>가 이미지를 화면에 자동 맞춤</blockquote>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 8: 확인 퀴즈 ===== -->
+  <section class="slide slide-quiz" data-slide="7">
+    <div class="slide-header">
+      <span class="course-title">여름방학 진로 캠프 — 2D 미니 게임 제작</span>
+      <span class="slide-num">8 / 9</span>
+    </div>
+    <div class="slide-content">
+      <h2>🧐 확인 퀴즈</h2>
+      <p class="quiz-hint">정답에 마우스를 올리면 확인할 수 있어요!</p>
+
+      <div class="quiz-item">
+        <div class="question">Q1. Unity에서 게임 월드를 편집하는 창의 이름은?</div>
+        <div class="options">
+          (1) Game 뷰<br>
+          (2) Scene 뷰 <span class="answer">✅ 정답!</span><br>
+          (3) Project 창
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="question">Q2. 물체를 선택했을 때 상세 정보가 나오는 창은?</div>
+        <div class="options">
+          (1) Hierarchy<br>
+          (2) Inspector <span class="answer">✅ 정답!</span><br>
+          (3) Console
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="question">Q3. 프리팹(Prefab)을 붕어빵에 비유하면, 붕어빵 틀은?</div>
+        <div class="options">
+          (1) 프리팹 <span class="answer">✅ 정답!</span><br>
+          (2) 씬(Scene)<br>
+          (3) Hierarchy
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 9: 오늘 배운 내용 정리 ===== -->
+  <section class="slide slide-summary" data-slide="8">
+    <div class="slide-header">
+      <span class="course-title">여름방학 진로 캠프 — 2D 미니 게임 제작</span>
+      <span class="slide-num">9 / 9</span>
+    </div>
+    <div class="slide-content">
+      <h2>📚 오늘 배운 내용 정리</h2>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="term">🎬 씬 (Scene)</div>
+          <div class="def">하나의 게임 화면</div>
+        </div>
+        <div class="summary-card">
+          <div class="term">🍞 프리팹 (Prefab)</div>
+          <div class="def">재사용 가능한 게임 물체의 원본 (붕어빵 틀)</div>
+        </div>
+        <div class="summary-card">
+          <div class="term">📋 Hierarchy</div>
+          <div class="def">현재 씬의 모든 물체 목록</div>
+        </div>
+        <div class="summary-card">
+          <div class="term">🔍 Inspector</div>
+          <div class="def">선택한 물체의 상세 설정 창</div>
+        </div>
+        <div class="summary-card">
+          <div class="term">🎭 Scene 뷰</div>
+          <div class="def">게임 공간을 편집하는 창</div>
+        </div>
+        <div class="summary-card">
+          <div class="term">📐 Transform</div>
+          <div class="def">위치(Position) / 회전(Rotation) / 크기(Scale)</div>
+        </div>
+      </div>
+
+      <p class="next-preview">
+        <strong>다음 시간 예고:</strong> 스테이지1에 땅을 만들고, 적과 아이템을 배치해보겠습니다! 🚀
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== Navigation ===== -->
+<div class="nav-bar">
+  <button id="prevBtn" title="이전 (←)">◀</button>
+  <span class="page-indicator"><span id="currentPage">1</span> / <span id="totalPages">9</span></span>
+  <button id="nextBtn" title="다음 (→)">▶</button>
+</div>
+
+<script>
+(function() {
+  const slides = document.querySelectorAll('section.slide');
+  const total = slides.length;
+  let current = 0;
+
+  function updateSlide() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    document.getElementById('currentPage').textContent = current + 1;
+    document.getElementById('totalPages').textContent = total;
+  }
+
+  function goTo(n) {
+    if (n < 0) n = 0;
+    if (n >= total) n = total - 1;
+    if (n !== current) {
+      current = n;
+      updateSlide();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault();
+      goTo(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      goTo(current - 1);
+    }
+  });
+
+  // Touch support
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+  document.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) goTo(current + 1);
+      else goTo(current - 1);
+    }
+  });
+
+  updateSlide();
+})();
+</script>
+
+</body>
+</html>

@@ -2,20 +2,20 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>HTML PPT Editor</title>
+<title>HTML Editor</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI','Malgun Gothic',sans-serif;background:#1a1d24;color:#e8eaf2;font-size:13px;}
 button{font-family:inherit;font-size:12px;}
 
-/* ?덉씠?꾩썐 */
+/* 레이아웃 */
 #app{display:grid;grid-template-rows:48px 1fr;grid-template-columns:220px 1fr 280px;height:100vh;}
 #topbar{grid-column:1/4;background:#0f1116;border-bottom:1px solid #262932;display:flex;align-items:center;padding:0 14px;gap:8px;}
 #left{background:#13161d;border-right:1px solid #262932;overflow-y:auto;}
 #center{background:#06080c;overflow:auto;position:relative;display:flex;align-items:center;justify-content:center;}
 #right{background:#13161d;border-left:1px solid #262932;overflow-y:auto;overflow-x:hidden;padding:12px;min-width:0;}
 
-/* ?대컮 */
+/* 툴바 */
 .tb-btn{background:#262932;color:#e8eaf2;border:1px solid #353945;border-radius:5px;padding:6px 12px;cursor:pointer;}
 .tb-btn:hover{background:#353945;}
 .tb-btn:disabled{opacity:.4;cursor:not-allowed;}
@@ -26,7 +26,7 @@ button{font-family:inherit;font-size:12px;}
 .tb-label{color:#8a8f9a;font-size:11px;letter-spacing:1px;}
 #title{font-weight:700;letter-spacing:1px;color:#00d4a0;margin-right:12px;}
 
-/* ?щ씪?대뱶 ?⑤꼸 */
+/* 슬라이드 패널 */
 .sp-head{padding:10px 12px;color:#8a8f9a;font-size:10px;letter-spacing:2px;font-weight:700;}
 .thumb{margin:6px 10px;background:#1c1f28;border:1px solid #262932;border-radius:6px;padding:8px 10px;cursor:pointer;display:flex;align-items:center;gap:8px;}
 .thumb:hover{border-color:#00d4a0;}
@@ -36,7 +36,7 @@ button{font-family:inherit;font-size:12px;}
 .thumb-del{opacity:.4;cursor:pointer;font-size:12px;}
 .thumb-del:hover{opacity:1;color:#ef4444;}
 
-/* 罹붾쾭??*/
+/* 캔버스 */
 #canvas-wrap{position:relative;}
 #frame{width:1280px;height:720px;border:none;background:#000;display:block;box-shadow:0 0 80px rgba(0,0,0,0.6);}
 #overlay{position:absolute;top:0;left:0;width:1280px;height:720px;pointer-events:none;}
@@ -47,7 +47,7 @@ button{font-family:inherit;font-size:12px;}
 .handle.h-n{cursor:ns-resize;}    .handle.h-s{cursor:ns-resize;}
 .handle.h-w{cursor:ew-resize;}    .handle.h-e{cursor:ew-resize;}
 
-/* ?곗륫 ?띿꽦 ?⑤꼸 */
+/* 우측 속성 패널 */
 .ph{font-size:10px;letter-spacing:2px;font-weight:700;color:#8a8f9a;margin:14px 0 6px;}
 .ph:first-child{margin-top:0;}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;}
@@ -80,20 +80,20 @@ button{font-family:inherit;font-size:12px;}
 <body>
 <div id="app">
   <div id="topbar">
-    <span id="title">HTML PPT EDITOR</span>
-    <button class="tb-btn" id="btn-open">?뚯씪 ?닿린</button>
+    <span id="title">HTML EDITOR</span>
+    <button class="tb-btn" id="btn-open">파일 열기</button>
     <span id="current-file" style="color:#8a8f9a; font-size:11px; margin-left:8px;"></span>
     <input type="file" id="file-input" accept=".html,.htm" style="display:none;">
     <span class="tb-sep"></span>
-    <button class="tb-btn primary" id="btn-save">HTML ?대낫?닿린</button>
+    <button class="tb-btn primary" id="btn-save">HTML 내보내기</button>
     <span class="tb-sep"></span>
-    <button class="tb-btn" id="btn-undo">??Undo</button>
-    <button class="tb-btn" id="btn-redo">??Redo</button>
+    <button class="tb-btn" id="btn-undo">↶ Undo</button>
+    <button class="tb-btn" id="btn-redo">↷ Redo</button>
     <span class="tb-sep"></span>
-    <button class="tb-btn" id="btn-add-slide">+ ?щ씪?대뱶 異붽?</button>
-    <button class="tb-btn" id="btn-dup-slide">?щ씪?대뱶 蹂듭젣</button>
+    <button class="tb-btn" id="btn-add-slide">+ 슬라이드 추가</button>
+    <button class="tb-btn" id="btn-dup-slide">슬라이드 복제</button>
     <span style="flex:1;"></span>
-    <span class="tb-label" id="hint">?붿냼瑜??대┃?섏뿬 ?좏깮 쨌 DEL ??젣 쨌 Ctrl+D 蹂듭젣 쨌 ESC ?댁젣</span>
+    <span class="tb-label" id="hint">요소를 클릭하여 선택 · DEL 삭제 · Ctrl+D 복제 · ESC 해제</span>
   </div>
   <div id="left">
     <div class="sp-head">SLIDES</div>
@@ -106,7 +106,7 @@ button{font-family:inherit;font-size:12px;}
     </div>
   </div>
   <div id="right">
-    <div id="props"><div id="empty-msg">?좏깮???붿냼媛 ?놁뒿?덈떎.<br><br>媛?대뜲 ?щ씪?대뱶???꾨Т ?붿냼??br>?대┃?섏뿬 ?몄쭛???쒖옉?섏꽭??</div></div>
+    <div id="props"><div id="empty-msg">선택된 요소가 없습니다.<br><br>가운데 슬라이드의 아무 요소나<br>클릭하여 편집을 시작하세요.</div></div>
   </div>
 </div>
 <div id="status"></div>
@@ -183,7 +183,7 @@ async function loadDefault(force){
 .slide.active{display:flex;align-items:center;justify-content:center;font-size:48px;}
 </style>
 </head><body>
-<div class="slide active">??PPT 臾몄꽌</div>
+<div class="slide active">새 PPT 문서</div>
 </body></html>`;
     state.fileName = 'new_ppt.html';
     loadHTML(defaultHTML, true);
@@ -193,13 +193,13 @@ async function loadDefault(force){
 function loadFromFile(file){
   const reader = new FileReader();
   reader.onload = e => {
-    showStatus('?뚯씪 濡쒕뱶 ?꾨즺: ' + file.name);
+    showStatus('파일 로드 완료: ' + file.name);
     state.fileName = file.name.replace(/\.html?$/i,'').replace(/(_edited)+$/,'') + '_edited.html';
     state.loadedByUser = true;
     loadHTML(e.target.result, true);
   };
   reader.onerror = () => {
-    showStatus('?뚯씪 ?쎄린 ?ㅽ뙣: ' + reader.error, 3000);
+    showStatus('파일 읽기 실패: ' + reader.error, 3000);
   };
   reader.readAsText(file, 'UTF-8');
 }
@@ -210,10 +210,10 @@ function loadHTML(html, resetHistory){
     const newDoc = parser.parseFromString(html, 'text/html');
     const newSlides = Array.from(newDoc.querySelectorAll('.slide'));
     if(newSlides.length === 0){
-      showStatus('.slide ?대옒???붿냼 ?놁쓬 - 濡쒕뱶 痍⑥냼', 3000);
+      showStatus('.slide 클래스 요소 없음 - 로드 취소', 3000);
       return;
     }
-    showStatus('?щ씪?대뱶 ' + newSlides.length + '??濡쒕뱶??, 2000);
+    showStatus('슬라이드 ' + newSlides.length + '개 로드됨', 2000);
     state.doc = newDoc;
     state.slideEls = newSlides;
     // NOTE: original <script> elements are kept in state.doc so they can be
@@ -228,9 +228,9 @@ function loadHTML(html, resetHistory){
     renderProps();
     // Update current file display
     const cf = $('current-file');
-    if(cf) cf.textContent = '?꾩옱: ' + state.fileName;
+    if(cf) cf.textContent = '현재: ' + state.fileName;
   } catch(e) {
-    showStatus('濡쒕뱶 ?ㅻ쪟: ' + e.message, 5000);
+    showStatus('로드 오류: ' + e.message, 5000);
     console.error('loadHTML error:', e);
   }
 }
@@ -339,7 +339,7 @@ function renderSlideList(){
     const t = document.createElement('div');
     t.className = 'thumb' + (i===state.curSlide?' active':'');
     const title = (s.querySelector('.sh, .ch, h1, h2')?.textContent || s.id || ('Slide '+(i+1))).trim().slice(0,30);
-    t.innerHTML = `<span class="thumb-num">${String(i+1).padStart(2,'0')}</span><span class="thumb-title">${escapeHTML(title)}</span><span class="thumb-del" title="??젣">??/span>`;
+    t.innerHTML = `<span class="thumb-num">${String(i+1).padStart(2,'0')}</span><span class="thumb-title">${escapeHTML(title)}</span><span class="thumb-del" title="삭제">×</span>`;
     t.querySelector('.thumb-title').onclick = () => showSlide(i);
     t.querySelector('.thumb-num').onclick = () => showSlide(i);
     t.querySelector('.thumb-del').onclick = (e) => { e.stopPropagation(); deleteSlide(i); };
@@ -391,8 +391,8 @@ function syncIframeToDoc(){
 }
 
 function deleteSlide(i){
-  if(state.slideEls.length <= 1){ alert('理쒖냼 1???댁긽 ?좎??섏뼱???⑸땲??'); return; }
-  if(!confirm(`?щ씪?대뱶 ${i+1}??瑜? ??젣?섏떆寃좎뒿?덇퉴?`)) return;
+  if(state.slideEls.length <= 1){ alert('최소 1개 이상 유지되어야 합니다.'); return; }
+  if(!confirm(`슬라이드 ${i+1}번을 삭제하시겠습니까?`)) return;
   state.slideEls[i].remove();
   state.slideEls = Array.from(state.doc.querySelectorAll('.slide'));
   if(state.curSlide >= state.slideEls.length) state.curSlide = state.slideEls.length-1;
@@ -469,7 +469,7 @@ function selectElement(el){
 function clearSelection(){ selectElement(null); }
 
 // ============ Move/Resize ============
-// Convert element to absolute positioning (relative to nearest positioned ancestor ??usually .slide)
+// Convert element to absolute positioning (relative to nearest positioned ancestor — usually .slide)
 function makeAbsolute(el){
   const slide = getSlideRoot(el);
   if(!slide) return;
@@ -606,7 +606,7 @@ function renderProps(){
   const p = $('props');
   const el = state.selected;
   if(!el){
-    p.innerHTML = `<div id="empty-msg">?좏깮???붿냼媛 ?놁뒿?덈떎.<br><br>媛?대뜲 ?щ씪?대뱶???꾨Т ?붿냼??br>?대┃?섏뿬 ?몄쭛???쒖옉?섏꽭??</div>`;
+    p.innerHTML = `<div id="empty-msg">선택된 요소가 없습니다.<br><br>가운데 슬라이드의 아무 요소나<br>클릭하여 편집을 시작하세요.</div>`;
     return;
   }
 
@@ -638,12 +638,12 @@ function renderProps(){
 
   p.innerHTML = `
     <div id="crumbs">${buildCrumbs(el)}</div>
-    <div class="ph">?붿냼</div>
+    <div class="ph">요소</div>
     <div class="row">
       <div class="field"><label>tag</label><input value="${escapeHTML(tag)}" disabled></div>
       <div class="field"><label>class</label><input id="f-class" value="${escapeHTML(cls)}"></div>
     </div>
-    <div class="ph">?꾩튂 & ?ш린 ${isAbs?'':'<span style="color:#f5a623">(?대┃/?쒕옒洹몄떆 ?덈??꾩튂 ?꾪솚)</span>'}</div>
+    <div class="ph">위치 & 크기 ${isAbs?'':'<span style="color:#f5a623">(클릭/드래그시 절대위치 전환)</span>'}</div>
     <div class="row">
       <div class="field"><label>X</label><input id="f-x" type="number" value="${left.toFixed(0)}"></div>
       <div class="field"><label>Y</label><input id="f-y" type="number" value="${top.toFixed(0)}"></div>
@@ -652,45 +652,45 @@ function renderProps(){
       <div class="field"><label>W</label><input id="f-w" type="number" value="${w.toFixed(0)}"></div>
       <div class="field"><label>H</label><input id="f-h" type="number" value="${h.toFixed(0)}"></div>
     </div>
-    <div class="ph">?ㅽ???/div>
+    <div class="ph">스타일</div>
     <div class="row">
-      <div class="field"><label>湲?먯깋</label><input id="f-color" type="color" value="${color}"></div>
-      <div class="field"><label>諛곌꼍??/label><input id="f-bg" type="color" value="${bg}"></div>
+      <div class="field"><label>글자색</label><input id="f-color" type="color" value="${color}"></div>
+      <div class="field"><label>배경색</label><input id="f-bg" type="color" value="${bg}"></div>
     </div>
     <div class="row3">
-      <div class="field"><label>?ш린(px)</label><input id="f-fs" type="number" value="${fontSize.toFixed(0)}"></div>
-      <div class="field"><label>援듦린</label>
+      <div class="field"><label>크기(px)</label><input id="f-fs" type="number" value="${fontSize.toFixed(0)}"></div>
+      <div class="field"><label>굵기</label>
         <select id="f-fw">
           ${[300,400,500,600,700,800,900].map(v=>`<option value="${v}" ${parseInt(fontWeight)===v?'selected':''}>${v}</option>`).join('')}
         </select>
       </div>
-      <div class="field"><label>?뺣젹</label>
+      <div class="field"><label>정렬</label>
         <select id="f-ta">
           ${['left','center','right','justify'].map(v=>`<option value="${v}" ${textAlign===v?'selected':''}>${v}</option>`).join('')}
         </select>
       </div>
     </div>
-    <div class="ph">以?媛꾧꺽 & ?먭컙 ${isCodeLike?'<span style="color:#00d4a0">(肄붾뱶 ?붿냼)</span>':''}</div>
+    <div class="ph">줄 간격 & 자간 ${isCodeLike?'<span style="color:#00d4a0">(코드 요소)</span>':''}</div>
     <div class="row-lh">
       <div class="field"><label>line-height</label><input id="f-lh" type="number" step="0.05" min="0.5" max="4" value="${lineHeight.toFixed(2)}"></div>
       <div class="field"><label>letter(px)</label><input id="f-ls" type="number" step="0.1" value="${letterSpacing.toFixed(1)}"></div>
-      <div class="field"><label title="line-height/letter-spacing 媛믪쓣 ?대뵒源뚯? ?곸슜?좎? 寃곗젙?⑸땲?? ?먯떇 ?붿냼媛 遺紐??ㅽ??쇱쓣 ??뼱?곌퀬 ?덉쑝硫?'?좏깮 ?붿냼留??쇰줈??蹂?붽? 蹂댁씠吏 ?딆쓣 ???덉뼱, ?섏쐞 ?붿냼源뚯? 媛뺤젣濡???뼱?⑥빞 ?????ъ슜?⑸땲??">?곸슜 踰붿쐞 <span style="color:#888;cursor:help">??/span></label>
-        <select id="f-lh-scope" title="媛믪쓣 ?곸슜?????踰붿쐞瑜??좏깮?⑸땲??">
-          <option value="self" title="?좏깮???붿냼 ?먯껜?먮쭔 style???곸슜?⑸땲?? ?섏쐞 ?붿냼媛 ?먯껜 line-height/letter-spacing??媛吏怨??덉쑝硫?洹?媛믪씠 ?곗꽑?⑸땲???곸냽留???.">?좏깮 ?붿냼留?/option>
-          <option value="code" ${isCodeLike?'selected':''} title="?좏깮 ?붿냼 + 洹??덉쓽 紐⑤뱺 &lt;code&gt;, &lt;pre&gt; ?쒓렇??吏곸젒 style???곸슜?⑸땲?? 肄붾뱶 釉붾줉留?以꾧컙寃??먭컙???쇨큵 議곗젙?????좎슜?⑸땲??">?섏쐞 code/pre</option>
-          <option value="all" title="?좏깮 ?붿냼 + 紐⑤뱺 ?먯넀(*) ?붿냼??吏곸젒 style???곸슜??媛뺤젣濡???뼱?곷땲?? ?먯떇?ㅼ씠 媛곸옄 ?ㅻⅨ 媛믪쓣 媛吏怨??덉뼱???듭씪?⑸땲??媛??媛뺣젰).">?섏쐞 ?꾩껜</option>
+      <div class="field"><label title="line-height/letter-spacing 값을 어디까지 적용할지 결정합니다. 자식 요소가 부모 스타일을 덮어쓰고 있으면 '선택 요소만'으로는 변화가 보이지 않을 수 있어, 하위 요소까지 강제로 덮어써야 할 때 사용합니다.">적용 범위 <span style="color:#888;cursor:help">?</span></label>
+        <select id="f-lh-scope" title="값을 적용할 범위를 선택합니다.">
+          <option value="self" title="선택한 요소 자체에만 style을 적용합니다. 하위 요소가 자체 line-height/letter-spacing을 가지고 있으면 그 값이 우선됩니다(상속만 됨).">선택 요소만</option>
+          <option value="code" ${isCodeLike?'selected':''} title="선택 요소 + 그 안의 모든 &lt;code&gt;, &lt;pre&gt; 태그에 직접 style을 적용합니다. 코드 블록만 줄간격/자간을 일괄 조정할 때 유용합니다.">하위 code/pre</option>
+          <option value="all" title="선택 요소 + 모든 자손(*) 요소에 직접 style을 적용해 강제로 덮어씁니다. 자식들이 각자 다른 값을 가지고 있어도 통일합니다(가장 강력).">하위 전체</option>
         </select>
       </div>
     </div>
-    ${isLeaf?`<div class="ph">?띿뒪??/div><div class="field"><textarea id="f-text" rows="3">${escapeHTML(text)}</textarea></div>`:''}
-    <div class="ph">怨좉툒</div>
-    <div class="field"><label>style 吏곸젒 ?몄쭛</label><textarea id="f-style" rows="3">${escapeHTML(el.getAttribute('style')||'')}</textarea></div>
+    ${isLeaf?`<div class="ph">텍스트</div><div class="field"><textarea id="f-text" rows="3">${escapeHTML(text)}</textarea></div>`:''}
+    <div class="ph">고급</div>
+    <div class="field"><label>style 직접 편집</label><textarea id="f-style" rows="3">${escapeHTML(el.getAttribute('style')||'')}</textarea></div>
     <div class="row-btns">
-      <button class="mini-btn" id="b-front">留⑥븵</button>
-      <button class="mini-btn" id="b-back">留⑤뮘</button>
-      <button class="mini-btn" id="b-dup">蹂듭젣</button>
-      <button class="mini-btn" id="b-parent">遺紐⑥꽑??/button>
-      <button class="mini-btn danger" id="b-del">??젣</button>
+      <button class="mini-btn" id="b-front">맨앞</button>
+      <button class="mini-btn" id="b-back">맨뒤</button>
+      <button class="mini-btn" id="b-dup">복제</button>
+      <button class="mini-btn" id="b-parent">부모선택</button>
+      <button class="mini-btn danger" id="b-del">삭제</button>
     </div>
   `;
 
@@ -771,7 +771,7 @@ function buildCrumbs(el){
     acc += i + '>';
     parts.push(`<span data-path="${acc}" data-i="${idx}">${node.tagName.toLowerCase()}${node.className?'.'+node.className.split(' ')[0]:''}</span>`);
   });
-  return parts.join(' ??');
+  return parts.join(' › ');
 }
 
 function rgbToHex(rgb){
@@ -896,7 +896,7 @@ window.next=next;window.prev=prev;window.go=go;
 }
 
 function exportHTML(){
-  if(!state.doc){ alert('癒쇱? ?뚯씪??遺덈윭?ㅼ꽭??'); return; }
+  if(!state.doc){ alert('먼저 파일을 불러오세요.'); return; }
   // sync any iframe edits back to state.doc before serializing
   syncIframeToDoc();
   const html = serializeDoc();
@@ -906,7 +906,7 @@ function exportHTML(){
   a.href = url; a.download = state.fileName;
   document.body.appendChild(a); a.click(); a.remove();
   URL.revokeObjectURL(url);
-  showStatus('?대낫?닿린 ?꾨즺: ' + state.fileName);
+  showStatus('내보내기 완료: ' + state.fileName);
 }
 
 // ============ Wire UI ============
